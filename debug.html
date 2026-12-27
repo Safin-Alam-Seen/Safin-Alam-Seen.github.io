@@ -29,6 +29,24 @@ const API_KEY = "AIzaSyDMB7zJTw4E8Xxa0KqE-aVCaOcqAsu_G-U";
 document.getElementById("origin").textContent = location.origin;
 document.getElementById("key").textContent = API_KEY.slice(0, 8) + "..." + API_KEY.slice(-4);
 
+/* Read the LIVE index.html on this site and show which key it really uses */
+(async () => {
+  const box = document.createElement("div");
+  box.innerHTML = '<p><strong>Live index.html check:</strong> <span id="live">Checking...</span></p>';
+  document.querySelector(".box").insertBefore(box, document.getElementById("verdict"));
+  try {
+    const t = await (await fetch("index.html?nocache=" + Date.now(), { cache: "no-store" })).text();
+    const m = t.match(/apiKey:\s*"([^"]+)"/);
+    const k = m ? m[1] : "(not found)";
+    const line = k.includes("YOUR_") ? '<span class="bad">Live file still has the placeholder. Upload the new index.html.</span>'
+      : (k === API_KEY ? '<span class="ok">Live file has the correct key.</span>'
+      : '<span class="bad">Live file has a DIFFERENT key: ' + k.slice(0,8) + '...' + k.slice(-4) + '</span>');
+    document.getElementById("live").innerHTML = line;
+  } catch (e) {
+    document.getElementById("live").innerHTML = '<span class="bad">Could not read index.html: ' + String(e) + '</span>';
+  }
+})();
+
 (async () => {
   const url = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + API_KEY;
   const v = document.getElementById("verdict");
