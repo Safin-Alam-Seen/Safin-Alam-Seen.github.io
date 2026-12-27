@@ -32,6 +32,39 @@
   <pre id="fbOut">Not run yet.</pre>
 </div>
 
+<div class="box" style="margin-top:16px">
+  <h1>Phone login step-by-step probe</h1>
+  <p>Each step calls one Google endpoint that phone login uses. The step that fails tells us the cause.</p>
+  <button id="btnProbe" style="background:#5B0B2E;color:#F2B66D;border:0;padding:12px 18px;border-radius:3px;font-weight:700;cursor:pointer">Run probe</button>
+  <pre id="probeOut">Not run yet.</pre>
+</div>
+<script>
+document.getElementById("btnProbe").addEventListener("click", async () => {
+  const out = document.getElementById("probeOut");
+  const K = "AIzaSyDMB7zJTw4E8Xxa0KqE-aVCaOcqAsu_G-U";
+  const lines = [];
+  async function step(name, url, opts) {
+    try {
+      const r = await fetch(url, opts);
+      const t = await r.text();
+      lines.push(name + ": HTTP " + r.status + "\n   " + t.slice(0, 300).replace(/\s+/g, " "));
+    } catch (e) {
+      lines.push(name + ": NETWORK ERROR " + String(e));
+    }
+  }
+  await step("1. recaptchaParams", "https://identitytoolkit.googleapis.com/v1/recaptchaParams?key=" + K, { method: "GET" });
+  await step("2. sendVerificationCode (test number)", "https://identitytoolkit.googleapis.com/v1/accounts:sendVerificationCode?key=" + K, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ phoneNumber: "+8801712345678" })
+  });
+  await step("3. signInWithPassword (control)", "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + K, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: "test@example.com", password: "x", returnSecureToken: true })
+  });
+  out.textContent = lines.join("\n\n");
+});
+</script>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
