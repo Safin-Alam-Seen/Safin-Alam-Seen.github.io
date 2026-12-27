@@ -24,6 +24,40 @@
   <pre id="raw"></pre>
 </div>
 
+<div class="box" style="margin-top:16px">
+  <h1>Test phone sign-in (no SMS)</h1>
+  <p>This runs the same Firebase code as the website, using the test number <strong>+8801712345678</strong>. Firebase does not send an SMS for this number.</p>
+  <button id="btnTest" style="background:#5B0B2E;color:#F2B66D;border:0;padding:12px 18px;border-radius:3px;font-weight:700;cursor:pointer">Run test</button>
+  <div id="rc" style="margin-top:12px"></div>
+  <pre id="fbOut">Not run yet.</pre>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const FB_CONFIG = {
+  apiKey: "AIzaSyDMB7zJTw4E8Xxa0KqE-aVCaOcqAsu_G-U",
+  authDomain: "university-of-scholars.firebaseapp.com",
+  projectId: "university-of-scholars",
+  appId: "1:670421516451:web:334d0d666443089a833f16"
+};
+document.getElementById("btnTest").addEventListener("click", async () => {
+  const out = document.getElementById("fbOut");
+  out.textContent = "Running...";
+  try {
+    const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(FB_CONFIG);
+    const auth = app.auth();
+    auth.languageCode = "en";
+    const verifier = new firebase.auth.RecaptchaVerifier(auth, "rc", { size: "invisible" });
+    const conf = await auth.signInWithPhoneNumber("+8801712345678", verifier);
+    out.innerHTML = '<span class="ok">PASS. Firebase accepted the test number. Code was sent (test number needs 123456).</span>';
+    window.__conf = conf;
+  } catch (err) {
+    out.textContent = "FAIL\n\ncode: " + (err.code || "(none)") + "\nmessage: " + (err.message || String(err));
+  }
+});
+</script>
+
 <script>
 const API_KEY = "AIzaSyDMB7zJTw4E8Xxa0KqE-aVCaOcqAsu_G-U";
 document.getElementById("origin").textContent = location.origin;
