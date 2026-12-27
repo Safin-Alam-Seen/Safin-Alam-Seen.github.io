@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>University of Scholars, Dhaka | We Build Professionals</title>
+<meta name="description" content="University of Scholars, Dhaka. Internships, mentors and an alumni community for students and graduates. Programs in CSE, EEE, Textile Engineering, English, MBA and EMBA.">
+<meta property="og:title" content="University of Scholars, Dhaka">
+<meta property="og:description" content="Internships, mentors and an alumni community for University of Scholars students and graduates.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='4' fill='%235B0B2E'/%3E%3Cpath d='M20 8 L30 15 L22 32 L18 32 L10 15 Z' fill='%23B0136B'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollegeOrUniversity",
+  "name": "University of Scholars",
+  "url": "https://safin-alam-seen.github.io",
+  "logo": "logo.png",
+  "telephone": "+8801844075476",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "40 Kemal Ataturk Avenue, Banani",
+    "addressLocality": "Dhaka",
+    "postalCode": "1213",
+    "addressCountry": "BD"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Lato:wght@400;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --maroon: #5B0B2E;
+    --maroon-dark: #3F0820;
+    --magenta: #B0136B;
+    --gold: #F2B66D;
+    --paper: #E9E9EA;
+    --white: #FFFFFF;
+    --ink: #2B2B2B;
+    --muted: #5A5A5F;
+    --line: #CFCFD3;
+    --danger: #9B1C1C;
+    --wa: #1E7A46;
+    --serif: "Merriweather", Georgia, serif;
+    --sans: "Lato", "Hind Siliguri", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { margin: 0; font: 400 16px/1.7 var(--sans); color: var(--ink); background: var(--paper); }
+  a { color: var(--maroon); }
+  :focus-visible { outline: 3px solid var(--magenta); outline-offset: 2px; }
+  img { max-width: 100%; height: auto; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: var(--ink); padding: 8px 12px; z-index: 100; }
+  .skip:focus { left: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Utility bar */
+  .utility { background: var(--maroon); color: #F4E6EC; font-size: 13px; }
+  .utility .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 8px 20px; }
+  .utility a { color: #fff; text-decoration: none; }
+  .utility .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { background: #fff; color: var(--maroon) !important; padding: 4px 12px; border-radius: 3px; font-weight: 700; }
+
+  /* Header */
+  header.main { background: var(--white); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+  header.main .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 20px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; text-decoration: none; }
+  .brand img { height: 48px; width: auto; display: block; }
+  nav#menu ul { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; }
+  nav#menu a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 15px; }
+  nav#menu a:hover, nav#menu a[aria-current="true"] { color: var(--maroon); }
+  .header-actions { display: flex; gap: 10px; align-items: center; }
+  .menu-toggle { display: none; background: none; border: 1px solid var(--maroon); color: var(--maroon); border-radius: 3px; padding: 6px 12px; font: 700 14px var(--sans); cursor: pointer; }
+
+  .btn { display: inline-block; border: 0; border-radius: 3px; padding: 11px 20px; font: 700 15px var(--sans); cursor: pointer; text-decoration: none; background: var(--maroon); color: var(--gold); }
+  .btn:hover { background: var(--maroon-dark); }
+  .btn.ghost { background: transparent; color: var(--maroon); border: 1px solid var(--maroon); }
+  .btn.ghost:hover { background: var(--maroon); color: var(--gold); }
+  .btn.small { padding: 7px 14px; font-size: 14px; }
+  .btn.gold { background: var(--gold); color: var(--maroon-dark); }
+  .btn.gold:hover { background: #E9A657; }
+  .btn.wa { background: var(--wa); color: #fff; }
+  .btn.wa:hover { background: #155C35; }
+  .btn.reject { background: var(--danger); color: #fff; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* Audience strip (research: navigation by user type) */
+  .audience { background: var(--white); border-bottom: 1px solid var(--line); }
+  .audience .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0; }
+  .audience a { display: block; padding: 16px 20px; text-decoration: none; color: var(--ink); border-left: 1px solid var(--line); }
+  .audience a:first-child { border-left: 0; }
+  .audience a strong { display: block; color: var(--maroon); font-size: 15px; }
+  .audience a span { font-size: 13px; color: var(--muted); }
+  .audience a:hover { background: #F6F0F3; }
+
+  /* Breadcrumbs */
+  .crumbs { font-size: 14px; color: var(--muted); padding: 14px 0 0; }
+  .crumbs a { color: var(--maroon); }
+
+  /* Hero */
+  .hero { background: linear-gradient(120deg, var(--maroon) 0%, var(--maroon-dark) 100%); color: #fff; padding: 88px 0 80px; position: relative; overflow: hidden; }
+  .hero::after { content: ""; position: absolute; right: -80px; bottom: -120px; width: 420px; height: 420px; border-radius: 50%; border: 2px solid rgba(242,182,109,.35); }
+  .hero .eyebrow { color: var(--gold); font-weight: 700; margin: 0 0 10px; }
+  .hero h1 { font: 700 clamp(32px, 5vw, 56px)/1.12 var(--serif); margin: 0 0 16px; max-width: 18ch; }
+  .hero p.lead-hero { max-width: 56ch; font-size: 18px; color: #F4E6EC; margin: 0 0 28px; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .btn.ghost { color: #fff; border-color: #fff; }
+  .hero .btn.ghost:hover { background: #fff; color: var(--maroon); }
+
+  /* Quick answers (research: 4 key questions) */
+  .quick { background: var(--white); border-bottom: 1px solid var(--line); }
+  .quick .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; padding: 28px 20px; }
+  .quick a { text-decoration: none; color: var(--ink); border-top: 3px solid var(--gold); padding-top: 12px; }
+  .quick a strong { display: block; color: var(--maroon); font-family: var(--serif); font-size: 17px; }
+  .quick a span { color: var(--muted); font-size: 14px; }
+
+  section { padding: 68px 0; }
+  h2.sec { font: 700 30px/1.25 var(--serif); color: var(--maroon); margin: 0 0 8px; }
+  .lead { color: var(--muted); max-width: 66ch; margin: 0 0 28px; }
+  .white { background: var(--white); }
+  .about p { color: var(--muted); max-width: 72ch; }
+
+  /* Photo slots (swap in real photos at images/...) */
+  .photo { position: relative; background: #DCDDE0; border: 2px dashed #B6B8BE; border-radius: 3px; aspect-ratio: 16 / 9; overflow: hidden; margin: 0 0 24px; }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo .ph { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 12px; color: var(--muted); font-size: 14px; }
+  .photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(63,8,32,.82); color: #fff; font-size: 14px; padding: 8px 12px; }
+  .photo-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 28px; }
+
+  .cards { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .dept { background: var(--white); border-top: 4px solid var(--maroon); padding: 22px; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.06); display: flex; flex-direction: column; }
+  .dept .tag { align-self: flex-start; background: var(--maroon); color: var(--gold); font-weight: 700; font-size: 13px; padding: 2px 10px; border-radius: 3px; margin-bottom: 12px; }
+  .dept h3 { font: 700 18px/1.4 var(--serif); margin: 0 0 8px; color: var(--ink); }
+  .dept p { margin: 0 0 14px; color: var(--muted); font-size: 15px; flex-grow: 1; }
+  .dept a.more { font-weight: 700; text-decoration: none; }
+  .dept.magenta { border-top-color: var(--magenta); }
+  .dept.magenta .tag { background: var(--magenta); color: #fff; }
+
+  .split { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .panel { background: var(--white); padding: 26px; border-radius: 3px; border-left: 5px solid var(--gold); }
+  .panel h3 { font: 700 19px var(--serif); color: var(--maroon); margin: 0 0 8px; }
+  .panel p, .panel li { color: var(--muted); margin: 0; }
+  .panel ol, .panel ul { margin: 0; padding-left: 20px; }
+
+  /* Program detail */
+  .program-head { background: var(--white); border-bottom: 4px solid var(--maroon); }
+  .program-head h1 { font: 700 clamp(28px, 4vw, 42px)/1.2 var(--serif); color: var(--maroon); margin: 8px 0 12px; }
+  .program-head p { color: var(--muted); max-width: 70ch; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 22px 0 0; }
+  .facts div { background: var(--paper); padding: 14px 16px; border-radius: 3px; }
+  .facts dt { font-size: 13px; color: var(--muted); }
+  .facts dd { margin: 4px 0 0; font-weight: 700; color: var(--ink); }
+  .faculty { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .faculty .person { background: var(--white); padding: 16px; border-radius: 3px; border-top: 3px solid var(--magenta); }
+  .faculty .person strong { display: block; color: var(--maroon); font-family: var(--serif); }
+  .faculty .person span { color: var(--muted); font-size: 14px; }
+
+  details { background: var(--white); border-radius: 3px; padding: 16px 20px; margin-bottom: 10px; border: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 700; color: var(--maroon); }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .news-card { background: var(--white); padding: 22px; border-radius: 3px; border-top: 4px solid var(--gold); }
+  .news-card small { color: var(--muted); }
+  .news-card h3 { font: 700 17px/1.4 var(--serif); margin: 6px 0 8px; color: var(--ink); }
+  .news-card p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* Contact */
+  .contact-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .contact-grid .panel { border-left-color: var(--maroon); }
+  .contact-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+
+  /* Account */
+  .auth-box { max-width: 460px; margin: 0 auto; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 3px; padding: 26px; box-shadow: 0 2px 8px rgba(91,11,46,.06); }
+  .card h2 { font: 700 26px var(--serif); color: var(--maroon); margin: 0 0 6px; }
+  label { display: block; font-weight: 700; margin: 14px 0 6px; font-size: 14px; }
+  input[type=text], input[type=tel], select {
+    width: 100%; padding: 11px 12px; border: 1px solid #A9A9B0; border-radius: 3px; font: 400 16px var(--sans); background: #fff;
+  }
+  .hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .msg { margin: 14px 0 0; font-size: 14px; min-height: 20px; }
+  .msg.error { color: var(--danger); }
+  .view { display: none; }
+  .view.active { display: block; }
+  .status-pill { display: inline-block; padding: 3px 10px; border-radius: 3px; font-size: 13px; font-weight: 700; }
+  .s-pending { background: #FBEBCB; color: #6B4300; }
+  .s-approved { background: #E3F1E6; color: #1E5A2C; }
+  .s-rejected { background: #F7E0E0; color: var(--danger); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-weight: 700; color: var(--maroon); }
+  .row-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .table-wrap { overflow-x: auto; }
+
+  .auth-box.wide { max-width: 980px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 18px 0 8px; border-bottom: 1px solid var(--line); }
+  .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 14px; font: 700 15px var(--sans); color: var(--muted); cursor: pointer; }
+  .tab.active { color: var(--maroon); border-bottom-color: var(--magenta); }
+  .tabpane { display: none; padding-top: 14px; }
+  .tabpane.active { display: block; }
+  .checks { display: flex; gap: 8px 16px; flex-wrap: wrap; margin-top: 6px; }
+  .check { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 0; }
+  textarea { width: 100%; padding: 11px 12px; border: 1px solid #A9A9B0; border-radius: 3px; font: 400 16px var(--sans); }
+  .people { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); margin-top: 12px; }
+  .pcard { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--magenta); border-radius: 3px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .pcard strong { color: var(--maroon); font-family: var(--serif); font-size: 16px; }
+  .pcard .meta { color: var(--muted); font-size: 13px; }
+  .pcard p { margin: 6px 0; font-size: 14px; color: var(--ink); }
+  .pcard .btn.small { align-self: flex-start; margin-top: 4px; }
+  .chip { display: inline-block; background: #F4E6EC; color: var(--maroon); font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 3px; margin: 2px 4px 2px 0; }
+  .postbox { background: #fff; border: 1px solid var(--line); border-radius: 3px; padding: 14px 16px; margin-bottom: 12px; }
+  .postbox summary { color: var(--maroon); }
+  .etiquette { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+
+  footer { background: var(--maroon-dark); color: #E7CFD9; padding: 36px 0 24px; font-size: 14px; }
+  footer .cols { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin-bottom: 20px; }
+  footer h4 { color: #fff; font: 700 15px var(--sans); margin: 0 0 8px; }
+  footer a { color: var(--gold); text-decoration: none; display: block; margin-bottom: 4px; }
+  footer .copy { border-top: 1px solid rgba(255,255,255,.15); padding-top: 14px; }
+  .footer-logo { display: inline-block; background: #fff; padding: 10px 14px; border-radius: 3px; margin-bottom: 16px; }
+  .footer-logo img { height: 44px; width: auto; display: block; }
+
+  /* WhatsApp floating button */
+  .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 30; background: var(--wa); color: #fff; text-decoration: none; padding: 12px 16px; border-radius: 999px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+  .wa-float:hover { background: #155C35; }
+
+  @media (max-width: 860px) {
+    .menu-toggle { display: inline-block; }
+    nav#menu { display: none; width: 100%; }
+    nav#menu.open { display: block; }
+    nav#menu ul { flex-direction: column; gap: 0; }
+    nav#menu li a { display: block; padding: 10px 0; border-top: 1px solid var(--line); }
+    .header-actions .btn.gold { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="utility">
+  <div class="wrap">
+    <span>+88 01844 075 476 &middot; 40, Kemal Ataturk Ave, Banani, Dhaka-1213</span>
+    <div class="pills">
+      <a class="pill" href="#alumni">Alumni</a>
+      <a class="pill" href="https://ius.edu.bd" target="_blank" rel="noopener">iEMS</a>
+    </div>
+  </div>
+</div>
+
+<header class="main">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="University of Scholars home"><img src="logo.png" alt="University of Scholars" height="48"></a>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#alumni">Alumni</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn small gold" href="#account">Join</a>
+      <a class="btn small" href="#account">Login</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<nav class="audience" aria-label="Find information for">
+  <div class="wrap">
+    <a href="#services"><strong>Running students</strong><span>Internships and mentors</span></a>
+    <a href="#services"><strong>Employers</strong><span>Post internships and jobs</span></a>
+    <a href="#alumni"><strong>Alumni</strong><span>Mentor, hire, reconnect</span></a>
+    <a href="#contact"><strong>Contact us</strong><span>Questions and support</span></a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- HOME -->
+  <div id="homeView">
+    <section class="hero" id="home">
+      <div class="wrap">
+        <p class="eyebrow">Community and career services</p>
+        <h1>One home for every Scholars student and graduate.</h1>
+        <p class="lead-hero">Find your batchmates, meet a mentor, land an internship and open a door for someone else.</p>
+        <div class="actions">
+          <a class="btn gold" href="#account">Join the community</a>
+          <a class="btn ghost" href="#services">Explore services</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="quick" aria-label="Quick answers">
+      <div class="wrap">
+        <a href="#services"><strong>Find an internship</strong><span>Opportunities board for students</span></a>
+        <a href="#services"><strong>Find a mentor</strong><span>Alumni who can guide you</span></a>
+        <a href="#alumni"><strong>Reconnect with batchmates</strong><span>Alumni directory for members</span></a>
+        <a href="#contact"><strong>Ask us anything</strong><span>WhatsApp or phone</span></a>
+      </div>
+    </div>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <h2 class="sec">About us</h2>
+        <div class="photo"><div class="ph">Campus photo: add images/campus.jpg</div><img src="images/campus.jpg" alt="University of Scholars campus" onerror="this.remove()"></div>
+        <p class="lead">University of Scholars started in 2015 with five departments. We follow an outcome-based education (OBE) curriculum and use modern educational technology in our learning management system, the first initiative of its kind in Bangladesh.</p>
+        <p>Our trustee board aims to build a research-intensive private university for Bangladeshi and international students, producing world-class researchers and industry-leading professionals.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- PROGRAMS LIST -->
+  <section id="programs" class="white">
+    <div class="wrap">
+      <h2 class="sec">Departments and programs</h2>
+      <p class="lead">Choose a department to see eligibility, fees, faculty and career paths.</p>
+      <div class="cards" id="programCards"></div>
+    </div>
+  </section>
+
+  <!-- PROGRAM DETAIL (filled by script) -->
+  <div id="programView" class="view">
+    <nav class="wrap crumbs" aria-label="Breadcrumb">
+      <a href="#home">Home</a> &rsaquo; <a href="#programs">Programs</a> &rsaquo; <span id="crumbName"></span>
+    </nav>
+    <section class="program-head">
+      <div class="wrap">
+        <span class="tag" id="progTag" style="display:inline-block;background:var(--maroon);color:var(--gold);font-weight:700;font-size:13px;padding:2px 10px;border-radius:3px"></span>
+        <h1 id="progTitle"></h1>
+        <p id="progIntro"></p>
+        <dl class="facts">
+          <div><dt>Duration</dt><dd id="progDuration"></dd></div>
+          <div><dt>Eligibility</dt><dd id="progEligibility"></dd></div>
+          <div><dt>Fees</dt><dd id="progFees"></dd></div>
+          <div><dt>Scholarship</dt><dd id="progScholar"></dd></div>
+        </dl>
+        <div class="contact-cta">
+          <a class="btn gold" href="#account">Join and connect</a>
+          <a class="btn wa" id="progWa" target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="wrap">
+        <div class="split">
+          <div class="panel"><h3>What you will learn</h3><ul id="progCourses"></ul></div>
+          <div class="panel"><h3>Career paths</h3><ul id="progCareers"></ul></div>
+        </div>
+        <h2 class="sec" style="margin-top:44px">Faculty</h2>
+        <p class="lead">Add real faculty names, photos and short bios. Visitors want to know who will teach them.</p>
+        <div class="faculty" id="progFaculty"></div>
+        <div class="photo-grid" id="progPhotos"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <h2 class="sec">Services for our community</h2>
+      <p class="lead">Students and graduates use this platform to find internships, mentors and each other. Members sign in with their phone number, so the community stays trusted.</p>
+      <div class="split">
+        <div class="panel"><h3>Internship board</h3><p>Running students post what they are looking for. Alumni and companies post internship offers and job openings.</p></div>
+        <div class="panel"><h3>Mentorship</h3><p>Alumni offer career guidance. Students find a mentor in the member directory and reach out directly.</p></div>
+        <div class="panel"><h3>Alumni directory</h3><p>Find batchmates by department, batch, city and the help they offer. Phone numbers are shown only when members choose to share them.</p></div>
+        <div class="panel"><h3>Career support</h3><p>Job referrals, guest lectures, career advice and research collaboration, shared by members and our team.</p></div>
+      </div>
+      <div class="contact-cta">
+        <a class="btn" href="#account">Join the community</a>
+        <a class="btn wa" href="https://wa.me/8801844075476" target="_blank" rel="noopener">Ask us on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events" class="white">
+    <div class="wrap">
+      <h2 class="sec">Events and reunions</h2>
+      <p class="lead">Alumni meetups, career talks and reunions. Members get the first invitation.</p>
+      <div class="cards">
+        <article class="news-card">
+          <small>Next event</small>
+          <h3>Add your event title</h3>
+          <p>Date, time and venue go here.</p>
+          <p style="margin-top:10px"><strong>Register by:</strong> add deadline</p>
+          <div style="margin-top:12px"><a class="btn small" href="#account">Register as a member</a></div>
+        </article>
+        <article class="news-card">
+          <small>Career talk</small>
+          <h3>Alumni career session</h3>
+          <p>Invite a graduate to speak about their work. Add the date and speaker.</p>
+        </article>
+        <article class="news-card">
+          <small>Reunion</small>
+          <h3>Batch reunion</h3>
+          <p>Batchmates reconnect in person. Add the batch year and venue.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news" class="white">
+    <div class="wrap">
+      <h2 class="sec">News and events</h2>
+      <p class="lead">Latest announcements. Add real items here.</p>
+      <div class="cards">
+        <article class="news-card"><small>Announcement</small><h3>Alumni website launched</h3><p>Graduates can now reconnect, share achievements and mentor current students.</p></article>
+        <article class="news-card"><small>Event</small><h3>Add your next event</h3><p>Date, venue and a short description go here.</p></article>
+        <article class="news-card"><small>Achievement</small><h3>Add a student achievement</h3><p>Competitions, research and awards go here.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN -->
+  <section id="join" class="white">
+    <div class="wrap">
+      <h2 class="sec">Join in two steps</h2>
+      <p class="lead">Simple enough to finish on your phone in a minute.</p>
+      <div class="split" style="align-items:center">
+        <div>
+          <div class="panel" style="margin-bottom:16px"><h3>1. Verify your phone</h3><p>Enter your phone number and the 6-digit code we send you.</p></div>
+          <div class="panel" style="margin-bottom:16px"><h3>2. Add your details</h3><p>Your name, student ID and email. An admin confirms you, then you are in.</p></div>
+          <a class="btn" href="#account">Start now</a>
+        </div>
+        <figure style="margin:0;text-align:center;background:#fff;padding:24px;border-radius:3px">
+          <img src="join-qr.png" alt="QR code that opens the University of Scholars join page" width="200" height="200" style="display:block;margin:0 auto;max-width:200px;height:auto">
+          <figcaption class="hint" style="margin-top:12px">Scan to join</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALUMNI -->
+  <section id="alumni">
+    <div class="wrap">
+      <h2 class="sec">Alumni network</h2>
+      <p class="lead">Graduates and current students register with their student ID and phone number. After an admin approves the account, members can connect, share achievements and mentor students.</p>
+      <a class="btn" href="#account">Register now</a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="white">
+    <div class="wrap">
+      <h2 class="sec">Frequently asked questions</h2>
+      <p class="lead">Add your real answers here. These are also what search engines show in results.</p>
+      <details><summary>How do I join the community?</summary><p>Register with your phone number, verify the 6-digit code, then add your name, student ID and email. An admin reviews your account before you get full access.</p></details>
+      <details><summary>Why is my account pending?</summary><p>The admin team checks each registration. You will get full access after approval.</p></details>
+      <details><summary>Who can see my phone number?</summary><p>Only approved members, and only if you choose to show it in your profile. You can turn it off at any time.</p></details>
+      <details><summary>Can I post an internship or job?</summary><p>Yes. Approved members can post internship offers, job openings or requests for help. Please post only real opportunities.</p></details>
+    </div>
+  </section>
+
+  <!-- ACCOUNT -->
+  <section id="account">
+    <div class="wrap">
+      <div class="auth-box" id="accountBox">
+
+        <div class="view active" id="viewPhone">
+          <div class="card">
+            <h2>Login or register</h2>
+            <p class="hint" style="margin-top:0">Enter your phone number. We will send a 6-digit code by SMS.</p>
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" placeholder="01XXXXXXXXX" autocomplete="tel" inputmode="tel">
+            <p class="hint">Bangladesh mobile number, for example 01712345678.</p>
+            <button class="btn" id="btnSendOtp" style="margin-top:18px;width:100%">Send code</button>
+            <p class="msg" id="msgPhone" role="status"></p>
+          </div>
+        </div>
+
+        <div class="view" id="viewOtp">
+          <div class="card">
+            <h2>Enter code</h2>
+            <p class="hint" style="margin-top:0">We sent a 6-digit code to <span id="otpPhone"></span>.</p>
+            <label for="otp">Verification code</label>
+            <input type="text" id="otp" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456">
+            <button class="btn" id="btnVerify" style="margin-top:18px;width:100%">Verify</button>
+            <button class="btn ghost" id="btnBack" style="margin-top:10px;width:100%">Change number</button>
+            <p class="msg" id="msgOtp" role="status"></p>
+          </div>
+        </div>
+
+        <div class="view" id="viewNew">
+          <div class="card">
+            <h2>Create your account</h2>
+            <p class="hint" style="margin-top:0">An admin will review your account before you get full access.</p>
+            <label for="fullName">Full name</label>
+            <input type="text" id="fullName" autocomplete="name">
+            <label for="studentId">Student ID</label>
+            <input type="text" id="studentId" inputmode="numeric">
+            <label for="email">Email</label>
+            <input type="email" id="email" autocomplete="email" placeholder="you@example.com">
+            <label for="userType">I am a</label>
+            <select id="userType" style="width:100%">
+              <option value="current">Running student (currently studying)</option>
+              <option value="alumni">Alumni (graduated)</option>
+            </select>
+            <button class="btn" id="btnSaveNew" style="margin-top:18px;width:100%">Submit for approval</button>
+            <p class="msg" id="msgNew" role="status"></p>
+          </div>
+        </div>
+
+        <div class="view" id="viewStatus">
+          <div class="card">
+            <h2>Account status</h2>
+            <div id="statusText"></div>
+            <button class="btn ghost" id="btnLogout1" style="margin-top:14px">Log out</button>
+          </div>
+        </div>
+
+        <div class="view" id="viewMember">
+          <div class="card">
+            <div class="toolbar">
+              <div>
+                <h2 style="margin:0">Welcome, <span id="memberName"></span></h2>
+                <p class="hint" style="margin:4px 0 0">Student ID: <span id="memberId"></span> &middot; <span id="memberType"></span></p>
+              </div>
+              <button class="btn ghost small" id="btnLogout2">Log out</button>
+            </div>
+
+            <div class="tabs" role="tablist">
+              <button class="tab active" data-tab="tabProfile" role="tab">My profile</button>
+              <button class="tab" data-tab="tabDirectory" role="tab">Members</button>
+              <button class="tab" data-tab="tabOpps" role="tab">Opportunities</button>
+            </div>
+
+            <!-- My profile -->
+            <div class="tabpane active" id="tabProfile">
+              <p class="hint" style="margin-top:0">Only approved members can see this. Fill it in so others can find you and help you.</p>
+              <label for="pName">Name</label>
+              <input type="text" id="pName">
+              <label for="pDept">Department</label>
+              <select id="pDept" style="width:100%"></select>
+              <label for="pBatch">Batch or graduation year</label>
+              <input type="text" id="pBatch" placeholder="e.g. 2022">
+              <label for="pCompany">Company or current study</label>
+              <input type="text" id="pCompany" placeholder="e.g. Grameenphone, or Final year student">
+              <label for="pCity">City</label>
+              <input type="text" id="pCity" placeholder="e.g. Dhaka">
+              <label>I can help with (or I need)</label>
+              <div class="checks" id="pHelp"></div>
+              <label for="pBio">Short bio</label>
+              <textarea id="pBio" rows="3" maxlength="300"></textarea>
+              <label class="check" style="margin-top:14px"><input type="checkbox" id="pShowPhone"> Show my phone number to approved members</label>
+              <button class="btn" id="btnSaveProfile" style="margin-top:14px">Save profile</button>
+              <p class="msg" id="msgProfile" role="status"></p>
+            </div>
+
+            <!-- Directory -->
+            <div class="tabpane" id="tabDirectory">
+              <div class="toolbar">
+                <select id="dirType" style="width:auto">
+                  <option value="">Everyone</option>
+                  <option value="current">Running students</option>
+                  <option value="alumni">Alumni</option>
+                </select>
+                <select id="dirDept" style="width:auto"></select>
+                <select id="dirHelp" style="width:auto"></select>
+                <button class="btn ghost small" id="btnDirReload">Refresh</button>
+              </div>
+              <div id="dirList" class="people"></div>
+              <p class="msg" id="msgDir" role="status"></p>
+            </div>
+
+            <!-- Opportunities -->
+            <div class="tabpane" id="tabOpps">
+              <details class="postbox">
+                <summary>Post an internship, job or help request</summary>
+                <label for="oppFormType">Type</label>
+                <select id="oppFormType" style="width:100%"></select>
+                <label for="oTitle">Title</label>
+                <input type="text" id="oTitle" placeholder="e.g. Summer internship in embedded systems">
+                <label for="oCompany">Company or organization (optional)</label>
+                <input type="text" id="oCompany">
+                <label for="oDesc">Details</label>
+                <textarea id="oDesc" rows="4" maxlength="2000" placeholder="What is the role, what skills are needed, deadline, location"></textarea>
+                <label for="oContact">Contact (phone, email or link)</label>
+                <input type="text" id="oContact">
+                <button class="btn" id="btnPostOpp" style="margin-top:14px">Post</button>
+                <p class="etiquette">Be specific and honest. Please post only real opportunities or requests for help.</p>
+                <p class="msg" id="msgPostOpp" role="status"></p>
+              </details>
+              <div class="toolbar">
+                <select id="oppType" style="width:auto"></select>
+                <button class="btn ghost small" id="btnOppReload">Refresh</button>
+              </div>
+              <div id="oppList" class="people"></div>
+              <p class="msg" id="msgOpp" role="status"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="view" id="viewAdmin">
+          <div class="card">
+            <div class="toolbar">
+              <h2 style="margin:0">Admin: approvals</h2>
+              <button class="btn ghost small" id="btnLogout3">Log out</button>
+            </div>
+            <div class="toolbar">
+              <label for="filter" style="margin:0">Filter</label>
+              <select id="filter" style="width:auto">
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="all">All</option>
+              </select>
+              <button class="btn ghost small" id="btnReload">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Name</th><th>Student ID</th><th>Type</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="userRows"></tbody>
+              </table>
+            </div>
+            <p class="msg" id="msgAdmin" role="status"></p>
+          </div>
+        </div>
+
+        <div id="recaptcha-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="white">
+    <div class="wrap">
+      <h2 class="sec">Contact us</h2>
+      <p class="lead">We are happy to help with internships, alumni questions and general queries. Reply time is usually within a working day.</p>
+      <div class="contact-grid">
+        <div class="panel"><h3>Address</h3><p>40, Kemal Ataturk Avenue, Banani, Dhaka-1213, Bangladesh</p></div>
+        <div class="panel"><h3>Phone</h3><p><a href="tel:+8801844075476">+88 01844 075 476</a></p></div>
+        <div class="panel"><h3>Email</h3><p>Add the official email address here.</p></div>
+      </div>
+      <div class="contact-cta">
+        <a class="btn wa" href="https://wa.me/8801844075476" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <a class="btn ghost" href="tel:+8801844075476">Call us</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<a class="wa-float" href="https://wa.me/8801844075476" target="_blank" rel="noopener">WhatsApp</a>
+
+<footer>
+  <div class="wrap">
+    <a class="footer-logo" href="#home"><img src="logo.png" alt="University of Scholars"></a>
+    <div class="cols">
+      <div><h4>Academics</h4><a href="#programs">Departments</a><a href="#services">Services</a><a href="#faq">FAQ</a></div>
+      <div><h4>Community</h4><a href="#alumni">Alumni</a><a href="#news">News and events</a><a href="#account">Login</a></div>
+      <div><h4>University</h4><a href="#about">About us</a><a href="#contact">Contact</a></div>
+    </div>
+    <div class="copy">&copy; <span id="year"></span> University of Scholars, Dhaka.</div>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+/* ======= PASTE YOUR FIREBASE CONFIG HERE ======= */
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT",
+  appId: "YOUR_APP_ID"
+};
+/* =============================================== */
+
+/* ======= PROGRAM CONTENT: edit here ======= */
+const PROGRAMS = {
+  cse: {
+    tag: "CSE", name: "Computer Science and Engineering",
+    intro: "Software, systems, data and computing research. Build products and research that solve real problems.",
+    duration: "Add duration", eligibility: "Add minimum GPA", fees: "Add official fee", scholar: "Add scholarship details",
+    courses: ["Programming and data structures", "Algorithms", "Databases and systems", "Software engineering"],
+    careers: ["Software engineer", "Data analyst", "Research and academia", "Product and startup roles"],
+    faculty: [{ name: "Add faculty name", role: "Designation, specialization" }]
+  },
+  eee: {
+    tag: "EEE", name: "Electrical and Electronic Engineering",
+    intro: "Power, electronics, communication and embedded systems. Home of Team Ecobot Bangladesh and the Mechatronics Club.",
+    duration: "Add duration", eligibility: "Add minimum GPA", fees: "Add official fee", scholar: "Add scholarship details",
+    courses: ["Circuits and electronics", "Power systems", "Embedded systems and IoT", "Control and robotics"],
+    careers: ["Electrical engineer", "Embedded systems engineer", "Power and energy sector", "Research and higher studies"],
+    faculty: [{ name: "Add faculty name", role: "Designation, specialization" }]
+  },
+  tex: {
+    tag: "TEX", name: "Textile Engineering",
+    intro: "Textile processing, production and technology for one of the country's most important industries.",
+    duration: "Add duration", eligibility: "Add minimum GPA", fees: "Add official fee", scholar: "Add scholarship details",
+    courses: ["Yarn and fabric technology", "Textile processing", "Quality control", "Garment production"],
+    careers: ["Production engineer", "Quality engineer", "Merchandising", "Industry management"],
+    faculty: [{ name: "Add faculty name", role: "Designation, specialization" }]
+  },
+  eng: {
+    tag: "ENG", name: "English",
+    intro: "Language, literature and professional communication for the modern workplace.",
+    duration: "Add duration", eligibility: "Add minimum GPA", fees: "Add official fee", scholar: "Add scholarship details",
+    courses: ["Academic and professional writing", "Literature", "Communication skills", "Translation and media"],
+    careers: ["Teaching", "Content and communication", "Media", "Corporate communication"],
+    faculty: [{ name: "Add faculty name", role: "Designation, specialization" }]
+  },
+  mba: {
+    tag: "MBA", name: "Master of Business Administration",
+    intro: "Management, finance, marketing and leadership for early-career professionals.",
+    duration: "Add duration", eligibility: "Add minimum GPA", fees: "Add official fee", scholar: "Add scholarship details",
+    courses: ["Finance and accounting", "Marketing", "Operations", "Leadership and strategy"],
+    careers: ["Management trainee", "Finance and banking", "Marketing manager", "Entrepreneurship"],
+    faculty: [{ name: "Add faculty name", role: "Designation, specialization" }]
+  },
+  emba: {
+    tag: "EMBA", name: "Executive MBA",
+    intro: "Leadership and strategy for working professionals with management experience.",
+    duration: "Add duration", eligibility: "Add work experience requirement", fees: "Add official fee", scholar: "Add scholarship details",
+    courses: ["Strategic management", "Leadership", "Business analytics", "Negotiation and decision-making"],
+    careers: ["Senior management", "Business owner", "Consulting", "Leadership roles"],
+    faculty: [{ name: "Add faculty name", role: "Designation, specialization" }]
+  }
+};
+/* ========================================== */
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+auth.languageCode = "en";
+
+let recaptcha = null;
+let confirmation = null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Build program cards */
+function renderCards() {
+  $("programCards").innerHTML = Object.entries(PROGRAMS).map(([key, p], i) => `
+    <article class="dept ${i % 2 ? "magenta" : ""}">
+      <span class="tag">${esc(p.tag)}</span>
+      <h3>${esc(p.name)}</h3>
+      <p>${esc(p.intro)}</p>
+      <a class="more" href="#program/${key}">View program &rarr;</a>
+    </article>`).join("");
+}
+
+/* Build program detail page */
+function renderProgram(key) {
+  const p = PROGRAMS[key];
+  if (!p) return false;
+  $("crumbName").textContent = p.name;
+  $("progTag").textContent = p.tag;
+  $("progTitle").textContent = p.name;
+  $("progIntro").textContent = p.intro;
+  $("progDuration").textContent = p.duration;
+  $("progEligibility").textContent = p.eligibility;
+  $("progFees").textContent = p.fees;
+  $("progScholar").textContent = p.scholar;
+  $("progCourses").innerHTML = p.courses.map(c => `<li>${esc(c)}</li>`).join("");
+  $("progCareers").innerHTML = p.careers.map(c => `<li>${esc(c)}</li>`).join("");
+  $("progFaculty").innerHTML = p.faculty.map(f => `
+    <div class="person"><strong>${esc(f.name)}</strong><span>${esc(f.role)}</span></div>`).join("");
+  const msg = encodeURIComponent(`Hello, I have a question about the ${p.name} program.`);
+  $("progWa").href = `https://wa.me/8801844075476?text=${msg}`;
+  $("progPhotos").innerHTML = `
+    <figure class="photo" style="margin:0"><div class="ph">Add images/${esc(key)}-1.jpg</div><img src="images/${esc(key)}-1.jpg" alt="${esc(p.name)} classroom or lab" onerror="this.remove()"><figcaption>${esc(p.name)} lab or classroom</figcaption></figure>
+    <figure class="photo" style="margin:0"><div class="ph">Add images/${esc(key)}-2.jpg</div><img src="images/${esc(key)}-2.jpg" alt="${esc(p.name)} students" onerror="this.remove()"><figcaption>Students at work</figcaption></figure>`;
+  return true;
+}
+
+/* Show home/programs or a program page based on hash */
+function route() {
+  const hash = location.hash.slice(1);
+  const m = hash.match(/^program\/(\w+)$/);
+  if (m && PROGRAMS[m[1]]) {
+    renderProgram(m[1]);
+    $("programView").classList.add("active");
+    $("homeView").style.display = "none";
+    $("programs").style.display = "none";
+    window.scrollTo({ top: 0 });
+  } else {
+    $("programView").classList.remove("active");
+    $("homeView").style.display = "";
+    $("programs").style.display = "";
+  }
+  document.querySelectorAll("#menu a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + (m ? "programs" : hash) ? "true" : "false"));
+}
+window.addEventListener("hashchange", route);
+
+/* Mobile menu */
+$("menuToggle").addEventListener("click", () => {
+  const open = $("menu").classList.toggle("open");
+  $("menuToggle").setAttribute("aria-expanded", open);
+});
+document.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => {
+  $("menu").classList.remove("open");
+  $("menuToggle").setAttribute("aria-expanded", "false");
+}));
+
+/* Auth view switching */
+function show(viewId) {
+  document.querySelectorAll("#account .view").forEach(v => v.classList.toggle("active", v.id === viewId));
+  $("accountBox").classList.toggle("wide", viewId === "viewMember" || viewId === "viewAdmin");
+}
+function setMsg(id, text, type = "error") {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "msg " + type;
+}
+function busy(btn, on, label) {
+  btn.disabled = on;
+  if (label) btn.textContent = on ? "Please wait..." : label;
+}
+
+function getRecaptcha() {
+  if (!recaptcha) {
+    recaptcha = new firebase.auth.RecaptchaVerifier(auth, "recaptcha-container", { size: "invisible" });
+  }
+  return recaptcha;
+}
+function resetRecaptcha() {
+  if (recaptcha) { try { recaptcha.clear(); } catch (e) {} }
+  recaptcha = null;
+}
+
+// 01XXXXXXXXX or +8801XXXXXXXXX -> +8801XXXXXXXXX
+function normalizePhone(raw) {
+  let p = String(raw || "").replace(/[\s-]/g, "");
+  if (/^01\d{9}$/.test(p)) p = "+880" + p.slice(1);
+  if (/^8801\d{9}$/.test(p)) p = "+" + p;
+  return /^\+8801\d{9}$/.test(p) ? p : null;
+}
+
+/* Step 1: send OTP */
+$("btnSendOtp").addEventListener("click", async () => {
+  const phone = normalizePhone($("phone").value);
+  if (!phone) return setMsg("msgPhone", "Enter a valid Bangladesh mobile number, for example 01712345678.");
+  const btn = $("btnSendOtp");
+  busy(btn, true);
+  try {
+    confirmation = await auth.signInWithPhoneNumber(phone, getRecaptcha());
+    $("otpPhone").textContent = phone;
+    $("otp").value = "";
+    setMsg("msgOtp", "");
+    show("viewOtp");
+  } catch (err) {
+    resetRecaptcha();
+    setMsg("msgPhone", friendly(err));
+  } finally {
+    busy(btn, false, "Send code");
+  }
+});
+
+/* Step 2: verify OTP */
+$("btnVerify").addEventListener("click", async () => {
+  const code = $("otp").value.trim();
+  if (!/^\d{6}$/.test(code)) return setMsg("msgOtp", "Enter the 6-digit code.");
+  if (!confirmation) return setMsg("msgOtp", "Please request a new code.");
+  const btn = $("btnVerify");
+  busy(btn, true);
+  try {
+    const cred = await confirmation.confirm(code);
+    await routeUser(cred.user);
+  } catch (err) {
+    setMsg("msgOtp", friendly(err));
+  } finally {
+    busy(btn, false, "Verify");
+  }
+});
+
+$("btnBack").addEventListener("click", () => {
+  confirmation = null;
+  resetRecaptcha();
+  show("viewPhone");
+});
+
+/* Step 3: new user details */
+$("btnSaveNew").addEventListener("click", async () => {
+  const name = $("fullName").value.trim();
+  const sid = $("studentId").value.trim();
+  const email = $("email").value.trim();
+  if (name.length < 3) return setMsg("msgNew", "Enter your full name.");
+  if (!/^[A-Za-z0-9-]{4,20}$/.test(sid)) return setMsg("msgNew", "Enter a valid student ID.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setMsg("msgNew", "Enter a valid email address.");
+  const user = auth.currentUser;
+  if (!user) return setMsg("msgNew", "Session expired. Please log in again.");
+  const btn = $("btnSaveNew");
+  busy(btn, true);
+  try {
+    await db.collection("users").doc(user.uid).set({
+      name,
+      studentId: sid,
+      userType: $("userType").value === "alumni" ? "alumni" : "current",
+      email,
+      phone: user.phoneNumber,
+      status: "pending",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    await routeUser(user);
+  } catch (err) {
+    setMsg("msgNew", friendly(err));
+  } finally {
+    busy(btn, false, "Submit for approval");
+  }
+});
+
+/* Routing after login */
+async function routeUser(user) {
+  const adminSnap = await db.collection("admins").doc(user.uid).get();
+  if (adminSnap.exists) return showAdmin();
+
+  const snap = await db.collection("users").doc(user.uid).get();
+  if (!snap.exists) {
+    show("viewNew");
+    return;
+  }
+  const data = snap.data();
+  if (data.status === "approved") {
+    await loadMember(user, data);
+    show("viewMember");
+  } else if (data.status === "rejected") {
+    $("statusText").innerHTML = '<span class="status-pill s-rejected">Rejected</span><p>Your registration was not approved. Please contact the university office.</p>';
+    show("viewStatus");
+  } else {
+    $("statusText").innerHTML = '<span class="status-pill s-pending">Pending</span><p>Your account is waiting for admin approval. Please check back later.</p>';
+    show("viewStatus");
+  }
+}
+
+auth.onAuthStateChanged(async (user) => {
+  if (user) {
+    try { await routeUser(user); } catch (e) { setMsg("msgPhone", friendly(e)); show("viewPhone"); }
+  } else {
+    show("viewPhone");
+  }
+});
+
+["btnLogout1", "btnLogout2", "btnLogout3"].forEach(id => {
+  $(id).addEventListener("click", () => auth.signOut());
+});
+
+/* Admin panel */
+async function showAdmin() {
+  show("viewAdmin");
+  await loadUsers();
+}
+
+async function loadUsers() {
+  const filter = $("filter").value;
+  const tbody = $("userRows");
+  tbody.innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
+  setMsg("msgAdmin", "");
+  try {
+    let q = db.collection("users").orderBy("createdAt", "desc");
+    if (filter !== "all") q = db.collection("users").where("status", "==", filter).orderBy("createdAt", "desc");
+    const snap = await q.get();
+    if (snap.empty) {
+      tbody.innerHTML = '<tr><td colspan="5">No users in this list.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = "";
+    snap.forEach(doc => {
+      const d = doc.data();
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${esc(d.name)}${d.email ? `<br><small>${esc(d.email)}</small>` : ""}</td>
+        <td>${esc(d.studentId)}</td>
+        <td>${d.userType === "alumni" ? "Alumni" : "Running student"}</td>
+        <td>${esc(d.phone)}</td>
+        <td><span class="status-pill s-${esc(d.status)}">${esc(d.status)}</span></td>
+        <td class="row-actions">
+          ${d.status !== "approved" ? `<button class="btn small" data-act="approved" data-id="${esc(doc.id)}">Approve</button>` : ""}
+          ${d.status !== "rejected" ? `<button class="btn small reject" data-act="rejected" data-id="${esc(doc.id)}">Reject</button>` : ""}
+          <a class="btn small ghost" target="_blank" rel="noopener" href="https://wa.me/${esc(String(d.phone || "").replace(/\D/g, ""))}">WhatsApp</a>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+  } catch (err) {
+    tbody.innerHTML = "";
+    setMsg("msgAdmin", friendly(err));
+  }
+}
+
+$("userRows").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  btn.disabled = true;
+  try {
+    const ref = db.collection("users").doc(btn.dataset.id);
+    await ref.update({ status: btn.dataset.act });
+    let note = "";
+    if (btn.dataset.act === "approved") {
+      note = await sendApprovalEmail((await ref.get()).data());
+    }
+    await loadUsers();
+    if (note) setMsg("msgAdmin", note, note.includes("could not") || note.includes("No email") || note.includes("not configured") ? "error" : "ok");
+  } catch (err) {
+    setMsg("msgAdmin", friendly(err));
+    btn.disabled = false;
+  }
+});
+$("filter").addEventListener("change", loadUsers);
+$("btnReload").addEventListener("click", loadUsers);
+
+/* ===== Email (EmailJS, sent from the admin's browser when a user is approved) ===== */
+const EMAILJS = {
+  publicKey: "YOUR_EMAILJS_PUBLIC_KEY",
+  serviceId: "YOUR_SERVICE_ID",
+  approvedTemplateId: "YOUR_APPROVED_TEMPLATE_ID"
+};
+let emailReady = false;
+if (window.emailjs && !EMAILJS.publicKey.startsWith("YOUR_")) {
+  emailjs.init({ publicKey: EMAILJS.publicKey });
+  emailReady = true;
+}
+async function sendApprovalEmail(u) {
+  if (!emailReady) return "Email not configured yet.";
+  if (!u || !u.email) return "No email on file for this user.";
+  try {
+    await emailjs.send(EMAILJS.serviceId, EMAILJS.approvedTemplateId, {
+      to_email: u.email,
+      to_name: u.name,
+      university: "University of Scholars"
+    });
+    return "Approval email sent.";
+  } catch (e) {
+    return "Approved, but the email could not be sent.";
+  }
+}
+
+/* ===== Community: member dashboard ===== */
+const DEPTS = ["CSE", "EEE", "Textile Engineering", "English", "MBA", "EMBA", "Other"];
+const HELP = ["Offer internship", "Looking for internship", "Mentorship", "Job referral", "Guest lecture", "Career advice", "Research collaboration"];
+const OPP_TYPES = ["Internship offer", "Looking for internship", "Job", "Mentorship", "Referral", "Other"];
+let currentUser = null;
+
+function fillSelect(id, items, first) {
+  $(id).innerHTML = (first !== undefined ? `<option value="">${esc(first)}</option>` : "") +
+    items.map(i => `<option value="${esc(i)}">${esc(i)}</option>`).join("");
+}
+fillSelect("pDept", DEPTS, "Select department");
+fillSelect("dirDept", DEPTS, "All departments");
+fillSelect("dirHelp", HELP, "Any help");
+fillSelect("oppType", OPP_TYPES, "All types");
+fillSelect("oppFormType", OPP_TYPES);
+$("pHelp").innerHTML = HELP.map(h => `<label class="check"><input type="checkbox" value="${esc(h)}"> ${esc(h)}</label>`).join("");
+
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === t));
+  document.querySelectorAll(".tabpane").forEach(p => p.classList.toggle("active", p.id === t.dataset.tab));
+  if (t.dataset.tab === "tabDirectory") loadDirectory();
+  if (t.dataset.tab === "tabOpps") loadOpps();
+}));
+
+async function loadMember(user, userData) {
+  const u = userData || (await db.collection("users").doc(user.uid).get()).data();
+  currentUser = { uid: user.uid, name: u.name, studentId: u.studentId, userType: u.userType || "current", phone: u.phone };
+  $("memberName").textContent = u.name;
+  $("memberId").textContent = u.studentId;
+  $("memberType").textContent = currentUser.userType === "alumni" ? "Alumni" : "Running student";
+
+  const pSnap = await db.collection("profiles").doc(user.uid).get();
+  const p = pSnap.exists ? pSnap.data() : {};
+  $("pName").value = p.name || u.name || "";
+  $("pDept").value = p.department || "";
+  $("pBatch").value = p.batch || "";
+  $("pCompany").value = p.company || "";
+  $("pCity").value = p.city || "";
+  $("pBio").value = p.bio || "";
+  $("pShowPhone").checked = !!p.phone;
+  document.querySelectorAll("#pHelp input").forEach(i => { i.checked = (p.helpTags || []).includes(i.value); });
+}
+
+$("btnSaveProfile").addEventListener("click", async () => {
+  if (!currentUser) return;
+  const name = $("pName").value.trim();
+  const department = $("pDept").value;
+  if (name.length < 3) return setMsg("msgProfile", "Enter your name.");
+  if (!department) return setMsg("msgProfile", "Select your department.");
+  const btn = $("btnSaveProfile");
+  busy(btn, true);
+  const data = {
+    name,
+    userType: currentUser.userType,
+    department,
+    batch: $("pBatch").value.trim(),
+    company: $("pCompany").value.trim(),
+    city: $("pCity").value.trim(),
+    helpTags: [...document.querySelectorAll("#pHelp input:checked")].map(i => i.value),
+    bio: $("pBio").value.trim().slice(0, 300),
+    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+  };
+  if ($("pShowPhone").checked && currentUser.phone) data.phone = currentUser.phone;
+  try {
+    await db.collection("profiles").doc(currentUser.uid).set(data);
+    setMsg("msgProfile", "Profile saved.", "ok");
+  } catch (err) {
+    setMsg("msgProfile", friendly(err));
+  } finally {
+    busy(btn, false, "Save profile");
+  }
+});
+
+function personCard(p) {
+  const tags = (p.helpTags || []).map(t => `<span class="chip">${esc(t)}</span>`).join("");
+  const who = p.userType === "alumni" ? "Alumni" : "Running student";
+  return `<article class="pcard">
+    <strong>${esc(p.name)}</strong>
+    <span class="meta">${who} &middot; ${esc(p.department || "")}${p.batch ? " &middot; Batch " + esc(p.batch) : ""}</span>
+    ${p.company ? `<span class="meta">${esc(p.company)}</span>` : ""}
+    ${p.city ? `<span class="meta">${esc(p.city)}</span>` : ""}
+    ${p.bio ? `<p>${esc(p.bio)}</p>` : ""}
+    <div>${tags}</div>
+    ${p.phone ? `<a href="tel:${esc(p.phone)}">${esc(p.phone)}</a>` : ""}
+  </article>`;
+}
+
+async function loadDirectory() {
+  const box = $("dirList");
+  box.innerHTML = "<p>Loading...</p>";
+  setMsg("msgDir", "");
+  try {
+    const snap = await db.collection("profiles").limit(300).get();
+    const t = $("dirType").value, d = $("dirDept").value, h = $("dirHelp").value;
+    const list = snap.docs.map(x => x.data()).filter(p =>
+      (!t || p.userType === t) && (!d || p.department === d) && (!h || (p.helpTags || []).includes(h)));
+    list.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+    box.innerHTML = list.length ? list.map(personCard).join("") : "<p>No members match these filters yet.</p>";
+  } catch (err) {
+    box.innerHTML = "";
+    setMsg("msgDir", friendly(err));
+  }
+}
+["dirType", "dirDept", "dirHelp"].forEach(id => $(id).addEventListener("change", loadDirectory));
+$("btnDirReload").addEventListener("click", loadDirectory);
+
+$("btnPostOpp").addEventListener("click", async () => {
+  if (!currentUser) return;
+  const title = $("oTitle").value.trim();
+  const description = $("oDesc").value.trim();
+  const contact = $("oContact").value.trim();
+  if (title.length < 5) return setMsg("msgPostOpp", "Add a clear title.");
+  if (description.length < 20) return setMsg("msgPostOpp", "Describe it in a few sentences.");
+  if (!contact) return setMsg("msgPostOpp", "Add a contact: phone, email or link.");
+  const btn = $("btnPostOpp");
+  busy(btn, true);
+  try {
+    await db.collection("opportunities").add({
+      authorId: currentUser.uid,
+      authorName: currentUser.name,
+      authorType: currentUser.userType,
+      type: $("oppFormType").value,
+      title,
+      description,
+      company: $("oCompany").value.trim(),
+      contact,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    ["oTitle", "oDesc", "oContact", "oCompany"].forEach(id => $(id).value = "");
+    setMsg("msgPostOpp", "Posted. Thank you.", "ok");
+    loadOpps();
+  } catch (err) {
+    setMsg("msgPostOpp", friendly(err));
+  } finally {
+    busy(btn, false, "Post");
+  }
+});
+
+function oppCard(id, o) {
+  const mine = currentUser && o.authorId === currentUser.uid;
+  const who = o.authorType === "alumni" ? "Alumni" : "Running student";
+  return `<article class="pcard">
+    <span class="chip">${esc(o.type)}</span>
+    <strong>${esc(o.title)}</strong>
+    <span class="meta">${o.company ? esc(o.company) + " &middot; " : ""}Posted by ${esc(o.authorName)} (${who})</span>
+    <p>${esc(o.description)}</p>
+    <p><strong>Contact:</strong> ${esc(o.contact)}</p>
+    <a class="btn small ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(o.title + " - University of Scholars community: " + location.href.split("#")[0])}">Share on WhatsApp</a>
+    ${mine ? `<button class="btn small reject" data-del="${esc(id)}">Delete my post</button>` : ""}
+  </article>`;
+}
+
+async function loadOpps() {
+  const box = $("oppList");
+  box.innerHTML = "<p>Loading...</p>";
+  setMsg("msgOpp", "");
+  try {
+    const snap = await db.collection("opportunities").orderBy("createdAt", "desc").limit(100).get();
+    const f = $("oppType").value;
+    const items = snap.docs.filter(d => !f || d.data().type === f);
+    box.innerHTML = items.length ? items.map(d => oppCard(d.id, d.data())).join("") : "<p>No posts yet. Be the first to post.</p>";
+  } catch (err) {
+    box.innerHTML = "";
+    setMsg("msgOpp", friendly(err));
+  }
+}
+$("oppType").addEventListener("change", loadOpps);
+$("btnOppReload").addEventListener("click", loadOpps);
+
+$("oppList").addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-del]");
+  if (!btn) return;
+  if (!confirm("Delete this post?")) return;
+  btn.disabled = true;
+  try {
+    await db.collection("opportunities").doc(btn.dataset.del).delete();
+    loadOpps();
+  } catch (err) {
+    setMsg("msgOpp", friendly(err));
+    btn.disabled = false;
+  }
+});
+
+function friendly(err) {
+  const map = {
+    "auth/invalid-phone-number": "This phone number is not valid.",
+    "auth/too-many-requests": "Too many attempts. Please wait a while and try again.",
+    "auth/invalid-verification-code": "The code is wrong. Please check and try again.",
+    "auth/code-expired": "The code has expired. Request a new one.",
+    "auth/quota-exceeded": "SMS limit reached for today. Please try later.",
+    "auth/captcha-check-failed": "Security check failed. Please try again.",
+    "auth/missing-phone-number": "Enter your phone number.",
+    "permission-denied": "You do not have permission to do this."
+  };
+  return map[err.code] || err.message || "Something went wrong. Please try again.";
+}
+
+renderCards();
+route();
+$("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
