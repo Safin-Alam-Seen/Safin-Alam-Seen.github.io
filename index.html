@@ -382,6 +382,19 @@
     </div>
   </section>
 
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <h2 class="sec">Student projects</h2>
+      <p class="lead">Engineering work done by our students. Members can join, mentor or support these projects.</p>
+      <div class="cards">
+        <article class="news-card"><small>Precision agriculture and IoT</small><h3>Team Ecobot Bangladesh</h3><p>Sensor-based farm monitoring and smart irrigation research.</p></article>
+        <article class="news-card"><small>Robotics</small><h3>Mechatronics Club</h3><p>Line-follower robots, PCB design and competition projects.</p></article>
+        <article class="news-card"><small>Embedded systems</small><h3>Add your project</h3><p>Final year, lab or competition projects. Send details through the Requests tab once you join.</p></article>
+      </div>
+    </div>
+  </section>
+
   <!-- EVENTS -->
   <section id="events" class="white">
     <div class="wrap">
@@ -533,6 +546,7 @@
               <button class="tab active" data-tab="tabProfile" role="tab">My profile</button>
               <button class="tab" data-tab="tabDirectory" role="tab">Members</button>
               <button class="tab" data-tab="tabOpps" role="tab">Opportunities</button>
+              <button class="tab" data-tab="tabRequests" role="tab">Request help</button>
             </div>
 
             <!-- My profile -->
@@ -571,6 +585,21 @@
               </div>
               <div id="dirList" class="people"></div>
               <p class="msg" id="msgDir" role="status"></p>
+            </div>
+
+            <!-- Requests -->
+            <div class="tabpane" id="tabRequests">
+              <p class="hint" style="margin-top:0">Ask for mentorship, internship guidance or career advice. Only you and the admin team see your request.</p>
+              <label for="reqType">What do you need?</label>
+              <select id="reqType" style="width:100%"></select>
+              <label for="reqMsg">Describe your request</label>
+              <textarea id="reqMsg" rows="4" maxlength="1000"></textarea>
+              <label for="reqContact">Best contact (phone or email)</label>
+              <input type="text" id="reqContact">
+              <button class="btn" id="btnSendReq" style="margin-top:14px">Send request</button>
+              <p class="msg" id="msgReq" role="status"></p>
+              <h3 style="margin-top:22px;color:var(--maroon);font-family:var(--serif)">My requests</h3>
+              <div id="reqList" class="people"></div>
             </div>
 
             <!-- Opportunities -->
@@ -1060,6 +1089,7 @@ document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () =>
   document.querySelectorAll(".tabpane").forEach(p => p.classList.toggle("active", p.id === t.dataset.tab));
   if (t.dataset.tab === "tabDirectory") loadDirectory();
   if (t.dataset.tab === "tabOpps") loadOpps();
+  if (t.dataset.tab === "tabRequests") loadRequests();
 }));
 
 async function loadMember(user, userData) {
@@ -1220,6 +1250,54 @@ $("oppList").addEventListener("click", async (e) => {
     btn.disabled = false;
   }
 });
+
+/* ===== Help requests ===== */
+const HELP_TYPES = ["Mentorship", "Internship guidance", "Career advice", "CV review", "Research guidance", "Other"];
+fillSelect("reqType", HELP_TYPES);
+
+$("btnSendReq").addEventListener("click", async () => {
+  if (!currentUser) return;
+  const message = $("reqMsg").value.trim();
+  const contact = $("reqContact").value.trim();
+  if (message.length < 20) return setMsg("msgReq", "Describe your request in a few sentences.");
+  if (!contact) return setMsg("msgReq", "Add a contact so people can reach you.");
+  const btn = $("btnSendReq");
+  busy(btn, true);
+  try {
+    await db.collection("requests").add({
+      authorId: currentUser.uid,
+      authorName: currentUser.name,
+      helpType: $("reqType").value,
+      message,
+      contact,
+      status: "open",
+      createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+    $("reqMsg").value = "";
+    $("reqContact").value = "";
+    setMsg("msgReq", "Request sent. We will get back to you.", "ok");
+    loadRequests();
+  } catch (err) {
+    setMsg("msgReq", friendly(err));
+  } finally {
+    busy(btn, false, "Send request");
+  }
+});
+
+async function loadRequests() {
+  const box = $("reqList");
+  box.innerHTML = "<p>Loading...</p>";
+  try {
+    const snap = await db.collection("requests").where("authorId", "==", currentUser.uid).get();
+    const items = snap.docs.map(d => d.data());
+    box.innerHTML = items.length
+      ? items.map(r => `<article class="pcard"><span class="chip">${esc(r.helpType)}</span><span class="meta">Status: ${esc(r.status)}</span><p>${esc(r.message)}</p></article>`).join("")
+      : "<p>You have not sent any requests yet.</p>";
+  } catch (err) {
+    box.innerHTML = "";
+    setMsg("msgReq", friendly(err));
+  }
+}
 
 function friendly(err) {
   const map = {
