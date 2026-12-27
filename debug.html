@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Firebase key check</title>
+<style>
+  body { font: 16px/1.6 system-ui, sans-serif; margin: 0; padding: 24px; background: #F4F4F5; color: #222; }
+  .box { max-width: 720px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 6px; border: 1px solid #ddd; }
+  h1 { font-size: 22px; margin: 0 0 12px; color: #5B0B2E; }
+  pre { background: #111; color: #eee; padding: 14px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap; word-break: break-all; }
+  .ok { color: #1E5A2C; font-weight: 700; }
+  .bad { color: #9B1C1C; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Firebase API key check</h1>
+  <p>This page sends the site's Firebase key straight to Google and shows the answer. It does not send any SMS.</p>
+  <p><strong>Page address:</strong> <span id="origin"></span></p>
+  <p><strong>Key used:</strong> <span id="key"></span></p>
+  <p id="verdict">Checking...</p>
+  <pre id="raw"></pre>
+</div>
+
+<script>
+const API_KEY = "AIzaSyDMB7zJTw4E8Xxa0KqE-aVCaOcqAsu_G-U";
+document.getElementById("origin").textContent = location.origin;
+document.getElementById("key").textContent = API_KEY.slice(0, 8) + "..." + API_KEY.slice(-4);
+
+(async () => {
+  const url = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + API_KEY;
+  const v = document.getElementById("verdict");
+  const raw = document.getElementById("raw");
+  try {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: "test@example.com", password: "wrong-password-123", returnSecureToken: true })
+    });
+    const data = await r.json();
+    raw.textContent = JSON.stringify(data, null, 2);
+    const msg = (data.error && data.error.message) || "";
+    if (msg.startsWith("EMAIL_NOT_FOUND") || msg.startsWith("INVALID_PASSWORD") || msg.startsWith("INVALID_LOGIN_CREDENTIALS")) {
+      v.innerHTML = '<span class="ok">Key is VALID. Google accepted it. The problem is not the key.</span>';
+    } else if (msg.startsWith("API_KEY_INVALID")) {
+      v.innerHTML = '<span class="bad">Key is INVALID. Google rejects this key. Check the key text in the file, or create a new key.</span>';
+    } else if (msg.startsWith("API_KEY_HTTP_REFERRER_BLOCKED")) {
+      v.innerHTML = '<span class="bad">Key is blocked for this website. In Google Cloud, Application restrictions > Websites must include this page address.</span>';
+    } else if (msg.startsWith("API_KEY_SERVICE_BLOCKED") || msg.startsWith("PERMISSION_DENIED")) {
+      v.innerHTML = '<span class="bad">Key is blocked for this API. In Google Cloud, API restrictions must include Identity Toolkit API.</span>';
+    } else {
+      v.innerHTML = '<span class="bad">Unexpected answer. Copy the text below and send it.</span>';
+    }
+  } catch (e) {
+    raw.textContent = String(e);
+    v.innerHTML = '<span class="bad">Could not reach Google. Check internet, or an ad/privacy blocker.</span>';
+  }
+})();
+</script>
+</body>
+</html>
